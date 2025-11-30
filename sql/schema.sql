@@ -1,0 +1,39 @@
+-- schema.sql
+CREATE DATABASE IF NOT EXISTS attendance_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE attendance_db;
+
+CREATE TABLE IF NOT EXISTS students (
+  id INT NOT NULL PRIMARY KEY,
+  first_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS attendance_sessions (
+  student_id INT NOT NULL PRIMARY KEY,
+  S1 TINYINT(1) NOT NULL DEFAULT 0,
+  S2 TINYINT(1) NOT NULL DEFAULT 0,
+  S3 TINYINT(1) NOT NULL DEFAULT 0,
+  S4 TINYINT(1) NOT NULL DEFAULT 0,
+  S5 TINYINT(1) NOT NULL DEFAULT 0,
+  S6 TINYINT(1) NOT NULL DEFAULT 0,
+  CONSTRAINT fk_student_att FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Sample data (optional)
+INSERT IGNORE INTO students (id, first_name, last_name, email) VALUES
+(1001, 'Yacine', 'Ali', 'yacine.ali@example.com'),
+(1002, 'Sarra', 'Benz', 'sarra.benz@example.com');
+
+INSERT IGNORE INTO attendance_sessions (student_id, S1,S2,S3,S4,S5,S6) VALUES
+(1001,1,1,1,0,1,1),
+(1002,1,0,1,0,0,1);
+-- migration_add_participation.sql
+ALTER TABLE attendance_sessions
+  ADD COLUMN P1 TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN P2 TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN P3 TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN P4 TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN P5 TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN P6 TINYINT(1) NOT NULL DEFAULT 0;
+
